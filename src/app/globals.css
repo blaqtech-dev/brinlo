@@ -29,3 +29,18 @@ button, a {
   background: #dedbff;
   color: #302b85;
 }
+
+
+/* Prevent iPhone Safari from zooming into form fields */
+input,
+textarea,
+select {
+  font-size: 16px !important;
+}
+
+/* Keep form fields responsive */
+input,
+textarea,
+select {
+  max-width: 100%;
+}
