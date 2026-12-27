@@ -8,7 +8,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 import { initializePaystackTransaction } from "@/lib/paystack";
 
-const PAYSTACK_PRO_PLAN_CODE = "PLN_lbkuprhqc9iexxx";
+const PAYSTACK_PRO_PLAN_CODE = "PLN_cquxx3e21afriz1";
 
 export async function POST(request: Request) {
   try {

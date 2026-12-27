@@ -6,8 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 
 
 const PAYSTACK_SECRET_KEY = process.env.PAYSTACK_SECRET_KEY;
-const PAYSTACK_PRO_PLAN_CODE = "PLN_lbkuprhqc9iexxx";
-
+const PAYSTACK_PRO_PLAN_CODE = "PLN_cquxx3e21afriz1";
 type PaystackEvent = {
   event?: string;
   data?: Record<string, any>;
