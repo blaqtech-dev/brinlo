@@ -98,6 +98,17 @@ export async function POST(request: Request) {
     throw new Error("Missing transaction reference.");
   }
 
+
+  // Ignore successful payments belonging to other products.
+if (
+  Number(data.amount) !== 250000 ||
+  data.currency !== "NGN"
+) {
+  return NextResponse.json({
+    received: true,
+    ignored: true,
+  });
+}
   // 1. Verify the transaction directly with Paystack.
   const payment = await verifyPaystackTransaction(reference);
 
@@ -294,6 +305,14 @@ case "subscription.create": {
       ? data.plan
       : data.plan?.plan_code;
 
+      // Ignore subscriptions belonging to other products.
+if (planCode !== PAYSTACK_PRO_PLAN_CODE) {
+  return NextResponse.json({
+    received: true,
+    ignored: true,
+  });
+}
+
   const emailToken = data.email_token;
 
   if (
@@ -470,6 +489,14 @@ case "subscription.create": {
   const invoiceAmount = data.amount;
   const subscriptionCode = data.subscription?.subscription_code;
   const customerCode = data.customer?.customer_code;
+
+  // Ignore failed invoices belonging to other products.
+if (Number(invoiceAmount) !== 250000) {
+  return NextResponse.json({
+    received: true,
+    ignored: true,
+  });
+}
 
   if (
     typeof invoiceCode !== "string" ||
