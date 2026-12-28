@@ -1,0 +1,12 @@
+
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "brinlo-weekly-prize": {
+      "schedule": "5 0 * * 1",
+      "timezone": "Africa/Lagos",
+      "path": "/api/cron/weekly-prize",
+      "requestMethod": "GET"
+    }
+  }
+}
