@@ -632,9 +632,14 @@ async function deletePdf(document: Document) {
                 </span>
               </div>
 
-              <h3 className="truncate font-semibold text-gray-900">
-                {document.title}
-              </h3>
+            <h3
+  className="font-semibold text-gray-900"
+  title={document.title}
+>
+  {document.title.length > 30
+    ? `${document.title.slice(0, 30)}...`
+    : document.title}
+</h3>
 
               <p className="mt-2 text-xs text-gray-500">
                 {formatFileSize(document.file_size)}
