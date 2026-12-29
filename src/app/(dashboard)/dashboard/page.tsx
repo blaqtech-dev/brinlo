@@ -448,10 +448,12 @@ return (
     <section className="min-w-0 flex-1">
           <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-gray-200 bg-white/95 px-5 backdrop-blur sm:px-8">
             <div className="flex items-center gap-2 md:hidden">
+              <Link href='/'>
               <BookOpen className="text-[#302B85]" size={24} />
               <span className="text-xl font-bold text-[#302B85]">
                 BRINLO
               </span>
+              </Link>
             </div>
 
             <div className="hidden md:block">

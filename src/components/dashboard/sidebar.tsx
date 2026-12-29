@@ -14,6 +14,7 @@ import {
   Gamepad2,
   Sparkles,
     Settings,
+    Home,
   Target,
   X,
   Users,
@@ -26,6 +27,8 @@ import { createClient } from "@/lib/supabase/client";
 
 const navigation = [
   { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
+    { name: "Home", href: "/", icon: Home },
+
   { name: "My Library", href: "/library", icon: BookOpen },
   { name: "AI Tutor", href: "/library", icon: BrainCircuit },
   { name: "AI Notes", href: "/notes", icon: MessageSquareText },
@@ -49,12 +52,14 @@ export default function DashboardSidebar() {
     setMobileOpen(false);
   }
 
-  function isActive(href: string) {
-    return (
-      pathname === href ||
-      (href !== "/dashboard" && pathname.startsWith(href + "/"))
-    );
-  }
+function isActive(href: string) {
+  if (href === "/") return pathname === "/";
+
+  return (
+    pathname === href ||
+    (href !== "/dashboard" && pathname.startsWith(href + "/"))
+  );
+}
 
   async function handleSignOut() {
     if (signingOut) return;
@@ -76,12 +81,15 @@ export default function DashboardSidebar() {
     router.refresh();
   }
 
+  console.log("SIDEBAR PATH:", pathname);
+console.log("SIDEBAR LOGO DESTINATION: /");
+
   return (
     <>
       {/* Mobile top bar */}
       <header className="fixed inset-x-0 top-0 z-40 flex h-14 items-center justify-between border-b border-gray-200 bg-white px-4 md:hidden">
         <Link
-          href="/dashboard"
+          href="/"
           onClick={closeMobileMenu}
           className="flex items-center gap-2"
         >
@@ -120,11 +128,11 @@ export default function DashboardSidebar() {
   }`}
 >
         <div className="mb-10 flex items-center justify-between">
-          <Link
-            href="/dashboard"
-            onClick={closeMobileMenu}
-            className="flex items-center gap-2"
-          >
+         <Link
+  href="/"
+  onClick={closeMobileMenu}
+  className="flex items-center gap-2"
+>
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#302B85] text-white">
               <BookOpen size={21} />
             </div>
@@ -154,14 +162,14 @@ export default function DashboardSidebar() {
 
       {/* Desktop sidebar */}
      <aside className="fixed inset-y-0 left-0 z-40 hidden h-dvh max-h-dvh w-64 flex-col overflow-y-auto overscroll-contain border-r border-gray-200 bg-white px-5 py-7 md:flex">
-        <Link href="/dashboard" className="mb-12 flex items-center gap-2">
+       <a href="/" className="mb-12 flex items-center gap-2">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#302B85] text-white">
             <BookOpen size={21} />
           </div>
           <span className="text-2xl font-bold tracking-tight text-[#302B85]">
             BRINLO
           </span>
-        </Link>
+        </a>
 
         <Navigation
           pathname={pathname}
